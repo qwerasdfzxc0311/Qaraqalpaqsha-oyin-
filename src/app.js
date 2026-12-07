@@ -68,8 +68,8 @@ function reversiStart(root){
  function flips(i,s){if(b[i])return[];const r=i>>3,c=i%8,out=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;let rr=r+dr,cc=c+dc,line=[];while(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===-s){line.push(rr*8+cc);rr+=dr;cc+=dc;}if(line.length&&rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===s)out.push(...line);}return out;}
  function legal(s){return b.map((v,i)=>v===0&&flips(i,s).length?i:-1).filter(i=>i>=0);}
  function render(){board.querySelectorAll('.cell').forEach((x,i)=>{x.textContent=b[i]===1?'●':b[i]===-1?'○':'';x.classList.toggle('hint',legal(turn).includes(i));});$('#status').textContent=(turn===1?'Qara':'Aq')+' júrisi. '+legal(turn).length+' múmkin júrıs.';}
- function tap(i){if(ended||(state.mode==='ai'&&turn===-1))return;const f=flips(i,turn);if(!f.length)return;b[i]=turn;f.forEach(j=>b[j]=turn);turn=-turn;let l=legal(turn);if(!l.length){turn=-turn;if(!legal(turn).length){ended=true;const x=b.filter(v=>v===1).length,y=b.filter(v=>v===-1).length;finish('reversi',x===y?'draw':(x>y?'win':'loss'));$('#status').textContent='Juwmaq: qara '+x+' — aq '+y;return;}}render();if(state.mode==='ai'&&turn===-1)setTimeout(ai,220);}
- function ai(){const ms=legal(-1);if(!ms.length)return;const corners=[0,7,56,63];ms.sort((a,z)=>(corners.includes(z)?5:0)+flips(z,-1).length-((corners.includes(a)?5:0)+flips(a,-1).length));tap(ms[0]);}
+ function tap(i,fromAI=false){if(ended||(state.mode==='ai'&&turn===-1&&!fromAI))return;const f=flips(i,turn);if(!f.length)return;b[i]=turn;f.forEach(j=>b[j]=turn);turn=-turn;let l=legal(turn);if(!l.length){turn=-turn;if(!legal(turn).length){ended=true;const x=b.filter(v=>v===1).length,y=b.filter(v=>v===-1).length;finish('reversi',x===y?'draw':(x>y?'win':'loss'));$('#status').textContent='Juwmaq: qara '+x+' — aq '+y;return;}}render();if(state.mode==='ai'&&turn===-1)setTimeout(ai,220);}
+ function ai(){if(turn!==-1)return;const ms=legal(-1);if(!ms.length)return;const corners=[0,7,56,63];ms.sort((a,z)=>(corners.includes(z)?5:0)+flips(z,-1).length-((corners.includes(a)?5:0)+flips(a,-1).length));tap(ms[0],true);}
  render();
 }
 function goStart(root){
