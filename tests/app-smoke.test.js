@@ -23,3 +23,5 @@ test('Russian draughts locks the capturing piece until its chain ends',()=>{cons
 test('AI turns are protected from human input and chess undo cancels a stale AI turn',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/game\.turn\(\)!=='b'/);assert.match(app,/state\.mode==='ai'&&turn==='b'/);assert.match(app,/state\.mode==='ai'&&turn===-1/);});
 test('Domino AI hand is concealed while the human hand remains visible',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const handIndex=state\.mode==='ai'\?0:turn/);assert.match(app,/state\.mode==='ai'\?'Seniń taslarıń'/);});
 test('Reversi AI can make a move without opening human input during its turn',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function tap\(i,fromAI=false\)/);assert.match(app,/tap\(ms\[0\],true\)/);});
+
+test('Recording a game result does not crash when the optional save-status element is absent',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const el=\$\('#saveStatus'\);if\(el\)el\.textContent/);});
