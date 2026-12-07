@@ -68,7 +68,7 @@ function reversiStart(root){
  function legal(s){return b.map((v,i)=>v===0&&flips(i,s).length?i:-1).filter(i=>i>=0);}
  function render(){board.querySelectorAll('.cell').forEach((x,i)=>{x.textContent=b[i]===1?'●':b[i]===-1?'○':'';x.classList.toggle('hint',legal(turn).includes(i));});$('#status').textContent=(turn===1?'Qara':'Aq')+' júrisi. '+legal(turn).length+' múmkin júrıs.';}
  function tap(i){if(ended)return;const f=flips(i,turn);if(!f.length)return;b[i]=turn;f.forEach(j=>b[j]=turn);turn=-turn;let l=legal(turn);if(!l.length){turn=-turn;if(!legal(turn).length){ended=true;const x=b.filter(v=>v===1).length,y=b.filter(v=>v===-1).length;finish('reversi',x===y?'draw':(x>y?'win':'loss'));$('#status').textContent='Juwmaq: qara '+x+' — aq '+y;return;}}render();if(state.mode==='ai'&&turn===-1)setTimeout(ai,220);}
- function ai(){const ms=legal(-1);if(!ms.length)return;const corners=[0,7,56,63];ms.sort((a,z)=>(corners.includes(z)?5:0)+flips(z,-1).length-((corners.includes(a)?5:0)+flips(a,-1).length));tap(ms[ms.length-1]);}
+ function ai(){const ms=legal(-1);if(!ms.length)return;const corners=[0,7,56,63];ms.sort((a,z)=>(corners.includes(z)?5:0)+flips(z,-1).length-((corners.includes(a)?5:0)+flips(a,-1).length));tap(ms[0]);}
  render();
 }
 function goStart(root){
