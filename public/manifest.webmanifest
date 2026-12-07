@@ -1,10 +1,16 @@
 {
   "name": "Qaraqalpaqsha Oyin",
   "short_name": "QOyin",
+  "description": "Qaraqalpaq tilindegi jeti strategiyalıq oyın",
   "lang": "kaa",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#101b2d",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
   "theme_color": "#101b2d",
-  "icons": []
+  "categories": [
+    "games",
+    "education"
+  ]
 }
