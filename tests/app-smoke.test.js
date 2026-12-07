@@ -19,3 +19,7 @@ test('Battleship hit message reflects the mandatory turn switch',()=>{const app=
 
 test('Russian draughts keeps captured pieces blocking during a multi-capture chain',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const capturedDuringTurn=new Set\(\)/);assert.match(app,/capturedDuringTurn\.has\(j\)/);assert.match(app,/capturedDuringTurn\.forEach\(i=>b\[i\]=null\);capturedDuringTurn\.clear\(\)/);});
 test('Russian draughts locks the capturing piece until its chain ends',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/captureChain=true;sel=m\.to;render\(\)/);assert.match(app,/if\(captureChain\)return/);});
+
+test('AI turns are protected from human input and chess undo cancels a stale AI turn',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/game\.turn\(\)!=='b'/);assert.match(app,/state\.mode==='ai'&&turn==='b'/);assert.match(app,/state\.mode==='ai'&&turn===-1/);});
+test('Domino AI hand is concealed while the human hand remains visible',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const handIndex=state\.mode==='ai'\?0:turn/);assert.match(app,/state\.mode==='ai'\?'Seniń taslarıń'/);});
+test('Reversi AI can make a move without opening human input during its turn',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function tap\(i,fromAI=false\)/);assert.match(app,/tap\(ms\[0\],true\)/);});
