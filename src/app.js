@@ -110,7 +110,7 @@ function backgammonStart(root){
  $('#barBtn').onclick=()=>{if(state.mode==='ai'&&turn===-1)return;if(bar[sideIndex(turn)]>0)selected=-2;render();};
  $('#bearOff').onclick=()=>{if((state.mode==='ai'&&turn===-1)||selected<0)return;const m=legalMoves(selected).find(x=>x.off);if(m)applyMove(m);else $('#status').textContent='Tas shıǵarıw ushın aldın barlıq taslarıń úy aymaǵında bolıwı kerek.';};
  $('#finishTurn').onclick=()=>{if((state.mode==='ai'&&turn===-1)||!dice.length||legalMoves().length||ended)return;endTurn();};
- function tap(i){if(ended||!dice.length||(state.mode==='ai'&&turn===-1))return;if(selected===-2){const m=legalMoves(-999).find(x=>x.from===-2&&x.to===i);if(m){applyMove(m);return;}}if(selected>=0){const m=legalMoves(selected).find(x=>x.to===i);if(m){applyMove(m);return;}}if(points[i]*turn>0)selected=i;else selected=-1;render();}
+ function tap(i){if(ended||!dice.length||(state.mode==='ai'&&turn===-1))return;if(selected===-2){const m=legalMoves().find(x=>x.from===-2&&x.to===i);if(m){applyMove(m);return;}}if(selected>=0){const m=legalMoves(selected).find(x=>x.to===i);if(m){applyMove(m);return;}}if(points[i]*turn>0)selected=i;else selected=-1;render();}
  function aiTurn(){if(ended||turn!==-1)return;const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);dice=a===b?[a,a,a,a]:[a,b];used=dice.map(()=>false);render();function step(){if(ended||turn!==-1)return;const ms=legalMoves();if(!ms.length||used.every(Boolean)){endTurn();return;}ms.sort((x,y)=>((points[y.to]===1)?5:0)+((y.off)?3:0)-(((points[x.to]===1)?5:0)+((x.off)?3:0)));applyMove(ms[0]);if(!ended&&turn===-1)later(step,280);}step();}
  render();
 }
