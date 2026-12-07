@@ -2,5 +2,8 @@
   "appId": "uz.qaraqalpaqsha.oyin",
   "appName": "Qaraqalpaqsha Oyin",
   "webDir": "dist",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
 }
