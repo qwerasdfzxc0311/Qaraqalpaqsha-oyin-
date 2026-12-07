@@ -13,3 +13,6 @@ test('domino blocks drawing when a legal tile exists and supports blocked passes
 test('backgammon cannot end a turn while legal dice moves remain',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/\$\('#finishTurn'\)\.disabled=!dice\.length\|\|legalMoves\(\)\.length>0\|\|ended/);assert.match(app,/if\(!dice\.length\|\|legalMoves\(\)\.length\|\|ended\)return;endTurn\(\)/)});
 
 test('backgammon maximizes playable dice and enforces the higher die when only one can be used',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function rawLegalMoves\(/);assert.match(app,/function maxMovesRemaining\(\)/);assert.match(app,/if\(max===1&&remaining\.length>=2\)/);assert.match(app,/const high=Math\.max\(\.\.\.remaining\)/)});
+
+test('Go pass clears the simple-ko restriction',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function pass\(\)\{if\(ended\)return;passes\+\+;turn=-turn;previous='';/);});
+test('Battleship hit message reflects the mandatory turn switch',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/hit\?'Tiydi! Biraq gezek ótedi\.'/);});
