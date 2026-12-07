@@ -12,7 +12,7 @@ const games = [
   {id:'battleship',icon:'🚢',name:'Teńiz urısı',desc:'Jasırın flot, izlew hám taktikalıq atıw'}
 ];
 const state={game:null,mode:'ai',difficulty:'normal',history:[],stats:JSON.parse(localStorage.getItem('qo-stats')||'{}'),data:null};
-function save(){localStorage.setItem('qo-stats',JSON.stringify(state.stats));$('#saveStatus').textContent='Saqlaw jańalandı';}
+function save(){localStorage.setItem('qo-stats',JSON.stringify(state.stats));const el=$('#saveStatus');if(el)el.textContent='Saqlaw jańalandı';}
 function home(){
  state.game=null;
  screen.innerHTML=`<section class="hero"><div class="eyebrow">OFFLINE STRATEGIYA ORTALIǴI</div><h1>Oyın arqalı<br>aqılıńdı shınıqtır.</h1><p>Jeti túrli klassikalıq oyın. Qaraqalpaqsha interfeys, internet talap etpeytuǵın oyın rejimleri hám jeke nátiyjeler.</p><div class="stats"><span class="pill">7 oyın</span><span class="pill">Offline rejim</span><span class="pill">AI qarsılas</span><span class="pill">Oyın tariyxı</span></div></section><div class="section-head"><h2>Oyın tańla</h2><span class="muted">7 túr</span></div><div class="game-grid">${games.map(g=>`<button class="game-card" data-game="${g.id}"><span class="game-icon">${g.icon}</span><strong>${g.name}</strong><small>${g.desc}</small></button>`).join('')}</div><section class="panel"><div class="section-head"><h2>Jeke statistika</h2><span class="muted">Bul telefonda</span></div><div class="list">${games.map(g=>`<div class="list-row"><span>${g.name}</span><b class="score">${state.stats[g.id]?.played||0} oyın</b></div>`).join('')}</div></section>`;
