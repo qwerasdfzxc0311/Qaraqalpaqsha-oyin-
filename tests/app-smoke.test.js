@@ -25,3 +25,5 @@ test('Domino AI hand is concealed while the human hand remains visible',()=>{con
 test('Reversi AI can make a move without opening human input during its turn',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function tap\(i,fromAI=false\)/);assert.match(app,/tap\(ms\[0\],true\)/);});
 
 test('Recording a game result does not crash when the optional save-status element is absent',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const el=\$\('#saveStatus'\);if\(el\)el\.textContent/);});
+
+test('Delayed AI callbacks are invalidated when a game is restarted or closed',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function later\(fn,delay\)\{const session=state\.session;setTimeout\(\(\)=>\{if\(session===state\.session\)fn\(\);\},delay\);\}/);assert.match(app,/function home\(\)\{\s*state\.session\+\+;/);assert.match(app,/function startGame\(id\)\{state\.session\+\+;/);});
