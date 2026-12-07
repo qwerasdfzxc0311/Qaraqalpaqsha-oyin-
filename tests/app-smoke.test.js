@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+
+test('main app module parses without syntax errors',()=>{const result=spawnSync(process.execPath,['--check','src/app.js'],{encoding:'utf8'});assert.equal(result.status,0,result.stderr)});
+test('HTML uses relative assets for subpath hosting',()=>{const html=readFileSync('index.html','utf8');assert.match(html,/href="\.\/src\/styles\.css"/);assert.match(html,/src="\.\/src\/app\.js"/);assert.match(html,/href="\.\/manifest\.webmanifest"/)});
+test('offline manifest and service worker are present',()=>{const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'));assert.equal(manifest.lang,'kaa');assert.equal(manifest.display,'standalone');const sw=readFileSync('public/sw.js','utf8');assert.match(sw,/CACHE_NAME/);assert.match(sw,/self\.clients\.claim/)});
+test('all seven games are registered',()=>{const app=readFileSync('src/app.js','utf8');for(const id of ['chess','checkers','go','backgammon','reversi','domino','battleship'])assert.match(app,new RegExp("id:'"+id+"'"))});
