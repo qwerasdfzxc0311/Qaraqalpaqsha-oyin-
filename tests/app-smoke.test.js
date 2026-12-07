@@ -9,3 +9,5 @@ test('offline manifest and service worker are present',()=>{const manifest=JSON.
 test('all seven games are registered',()=>{const app=readFileSync('src/app.js','utf8');for(const id of ['chess','checkers','go','backgammon','reversi','domino','battleship'])assert.match(app,new RegExp("id:'"+id+"'"))});
 
 test('domino blocks drawing when a legal tile exists and supports blocked passes',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function canPlay\(t\)/);assert.match(app,/function passTurn\(\)/);assert.match(app,/hands\[turn\]\.some\(canPlay\)/);assert.match(app,/stock\.length\|\|hands\[turn\]\.some\(canPlay\)/)});
+
+test('backgammon cannot end a turn while legal dice moves remain',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/\$\('#finishTurn'\)\.disabled=!dice\.length\|\|legalMoves\(\)\.length>0\|\|ended/);assert.match(app,/if\(!dice\.length\|\|legalMoves\(\)\.length\|\|ended\)return;endTurn\(\)/)});
