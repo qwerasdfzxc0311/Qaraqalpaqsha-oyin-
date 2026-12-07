@@ -16,3 +16,6 @@ test('backgammon maximizes playable dice and enforces the higher die when only o
 
 test('Go pass clears the simple-ko restriction',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function pass\(\)\{if\(ended\)return;passes\+\+;turn=-turn;previous='';/);});
 test('Battleship hit message reflects the mandatory turn switch',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/hit\?'Tiydi! Biraq gezek ótedi\.'/);});
+
+test('Russian draughts keeps captured pieces blocking during a multi-capture chain',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const capturedDuringTurn=new Set\(\)/);assert.match(app,/capturedDuringTurn\.has\(j\)/);assert.match(app,/capturedDuringTurn\.forEach\(i=>b\[i\]=null\);capturedDuringTurn\.clear\(\)/);});
+test('Russian draughts locks the capturing piece until its chain ends',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/captureChain=true;sel=m\.to;render\(\)/);assert.match(app,/if\(captureChain\)return/);});
