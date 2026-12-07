@@ -27,3 +27,5 @@ test('Reversi AI can make a move without opening human input during its turn',()
 test('Recording a game result does not crash when the optional save-status element is absent',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const el=\$\('#saveStatus'\);if\(el\)el\.textContent/);});
 
 test('Delayed AI callbacks are invalidated when a game is restarted or closed',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function later\(fn,delay\)\{const session=state\.session;setTimeout\(\(\)=>\{if\(session===state\.session\)fn\(\);\},delay\);\}/);assert.match(app,/function home\(\)\{\s*state\.session\+\+;/);assert.match(app,/function startGame\(id\)\{state\.session\+\+;/);});
+
+test('backgammon bar checkers can enter using a legal die move',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const m=legalMoves\(\)\.find\(x=>x\.from===-2&&x\.to===i\)/);assert.doesNotMatch(app,/legalMoves\(-999\)/)});
