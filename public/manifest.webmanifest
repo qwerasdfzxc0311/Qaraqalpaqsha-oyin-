@@ -1,0 +1,10 @@
+{
+  "name": "Qaraqalpaqsha Oyin",
+  "short_name": "QOyin",
+  "lang": "kaa",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101b2d",
+  "theme_color": "#101b2d",
+  "icons": []
+}
