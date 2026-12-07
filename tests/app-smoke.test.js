@@ -29,3 +29,5 @@ test('Recording a game result does not crash when the optional save-status eleme
 test('Delayed AI callbacks are invalidated when a game is restarted or closed',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/function later\(fn,delay\)\{const session=state\.session;setTimeout\(\(\)=>\{if\(session===state\.session\)fn\(\);\},delay\);\}/);assert.match(app,/function home\(\)\{\s*state\.session\+\+;/);assert.match(app,/function startGame\(id\)\{state\.session\+\+;/);});
 
 test('backgammon bar checkers can enter using a legal die move',()=>{const app=readFileSync('src/app.js','utf8');assert.match(app,/const m=legalMoves\(\)\.find\(x=>x\.from===-2&&x\.to===i\)/);assert.doesNotMatch(app,/legalMoves\(-999\)/)});
+
+test('HTML head contains real line breaks rather than literal escape text',()=>{const html=readFileSync('index.html','utf8');assert.doesNotMatch(html,/\\\\n/);assert.match(html,/<meta name="color-scheme" content="dark">/)});
